@@ -50,7 +50,7 @@ p{color:#d9cce8;line-height:1.65}
   <div class="hero-icon">🎆</div><div class="eyebrow">A little celebration is waiting</div>
   <h1>Hey there!<br>2027 is here ✨</h1>
   <p class="sub">A new year, new dreams, new memories… and a little surprise made just for you.</p>
-  <button class="btn" onclick="show('home')">Tap to enter ✨</button>
+  <button class="btn" onclick="enterSite()">Tap to enter ✨</button>
   <div class="tiny">Turn up the happiness. Let’s begin!</div>
 </section>
 
@@ -118,6 +118,7 @@ p{color:#d9cce8;line-height:1.65}
 <div class="footer">✨ A fresh year. A fresh chapter. ✨</div>
 </main>
 <canvas id="confetti"></canvas>
+<audio id="bgMusic" src="Song.mp3" preload="auto" loop></audio>
 <script>
 const target = new Date('2027-01-01T00:00:00+05:30').getTime();
 function tick(){
@@ -154,29 +155,34 @@ function payNow(){
   window.location.href='upi://pay?'+params.toString();
 }
 
-// Original synthesized celebratory melody; no external music file required.
-let audioContext=null, musicPlaying=false, musicTimer=null, noteIndex=0;
-const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,783.99,1046.5,880];
-function playNote(){
-  if(!musicPlaying||!audioContext)return;
-  const now=audioContext.currentTime;
-  const osc=audioContext.createOscillator(), gain=audioContext.createGain();
-  osc.type='sine'; osc.frequency.value=melody[noteIndex%melody.length];
-  gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.exponentialRampToValueAtTime(0.10,now+0.035);
-  gain.gain.exponentialRampToValueAtTime(0.0001,now+0.34);
-  osc.connect(gain); gain.connect(audioContext.destination);
-  osc.start(now); osc.stop(now+0.36); noteIndex++;
+// User-provided MP3 starts after the visitor taps the welcome button.
+const bgMusic=document.getElementById('bgMusic');
+let musicPlaying=false;
+function updateMusicButton(){
+  document.getElementById('musicBtn').textContent=musicPlaying?'⏸ Pause Music':'🎵 Play Music';
 }
-async function toggleMusic(){
+async function startMusic(){
   try{
-    if(!audioContext) audioContext=new (window.AudioContext||window.webkitAudioContext)();
-    if(audioContext.state==='suspended') await audioContext.resume();
-    musicPlaying=!musicPlaying;
-    document.getElementById('musicBtn').textContent=musicPlaying?'⏸ Pause Music':'🎵 Play Music';
-    clearInterval(musicTimer);
-    if(musicPlaying){playNote();musicTimer=setInterval(playNote,400);}
-  }catch(e){alert('इस ब्राउज़र में ऑडियो शुरू नहीं हो पाया। कृपया दोबारा कोशिश करें।');}
+    await bgMusic.play();
+    musicPlaying=true;
+    updateMusicButton();
+  }catch(e){
+    musicPlaying=false;
+    updateMusicButton();
+  }
+}
+function enterSite(){
+  startMusic();
+  show('home');
+}
+function toggleMusic(){
+  if(musicPlaying){
+    bgMusic.pause();
+    musicPlaying=false;
+    updateMusicButton();
+  }else{
+    startMusic();
+  }
 }
 
 const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');

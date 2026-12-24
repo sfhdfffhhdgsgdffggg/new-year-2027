@@ -1,3 +1,4 @@
+ 
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -5,205 +6,385 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#160b29">
 <title>Happy New Year 2027 ✨</title>
+
 <style>
-:root{--pink:#ff3f91;--gold:#ffd477;--ink:#160b29;--panel:rgba(39,20,62,.82)}
+:root{
+ --pink:#ff3f91;
+ --gold:#ffd477;
+ --ink:#160b29;
+ --panel:rgba(39,20,62,.88);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 15% 10%,#54215f 0,transparent 38%),radial-gradient(ellipse at 90% 80%,#34205f 0,transparent 42%),linear-gradient(145deg,#10091d,#211039 55%,#10091d);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:37px 37px;mask-image:linear-gradient(transparent,#000,transparent)}
+body{
+ margin:0;min-height:100vh;color:white;
+ font-family:system-ui,sans-serif;
+ background:
+ radial-gradient(ellipse at 15% 10%,#54215f,transparent 38%),
+ radial-gradient(ellipse at 90% 80%,#34205f,transparent 42%),
+ linear-gradient(145deg,#10091d,#211039 55%,#10091d);
+ overflow-x:hidden;
+}
 .wrap{width:min(92%,520px);margin:auto;padding:75px 0 60px;position:relative;z-index:1}
 .screen{display:none;min-height:82vh;align-items:center;justify-content:center;text-align:center;flex-direction:column}
 .screen.active{display:flex;animation:appear .7s ease both}
-.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:800}
-.hero-icon{font-size:65px;filter:drop-shadow(0 0 22px #ff5b9d);animation:float 3s ease-in-out infinite}
-h1{font-size:clamp(38px,11vw,62px);line-height:1.04;margin:18px 0 12px;background:linear-gradient(100deg,#fff,#ff9ac4,var(--gold));background-clip:text;color:transparent;text-shadow:0 8px 40px #ff3f9130}
-h2{font-size:29px;margin:10px 0;color:#fff}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:800}
+.hero-icon{font-size:65px;animation:float 3s ease-in-out infinite}
+h1{
+ font-size:clamp(38px,11vw,62px);line-height:1.04;
+ margin:18px 0 12px;
+ background:linear-gradient(100deg,#fff,#ff9ac4,var(--gold));
+ background-clip:text;color:transparent;
+}
+h2{font-size:29px;margin:10px 0}
 p{color:#d9cce8;line-height:1.65}
 .sub{max-width:370px;margin:0 auto 25px}
-.btn{border:0;color:white;font-size:15px;font-weight:800;padding:14px 25px;border-radius:999px;background:linear-gradient(110deg,#ff3289,#a82bdb);box-shadow:0 8px 28px #ff328955;cursor:pointer;transition:.2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn{
+ border:0;color:white;font-size:15px;font-weight:800;
+ padding:14px 22px;border-radius:999px;
+ background:linear-gradient(110deg,#ff3289,#a82bdb);
+ box-shadow:0 8px 28px #ff328955;cursor:pointer;
+}
 .btn.alt{background:linear-gradient(110deg,#f5a623,#ff4e91);color:#24102e}
 .tiny{font-size:12px;color:#a99ab9;margin-top:18px}
-.card{width:100%;padding:25px 21px;margin:14px 0;border:1px solid #ffffff20;border-radius:24px;background:var(--panel);backdrop-filter:blur(14px);box-shadow:0 15px 50px #0003}
+.card{
+ width:100%;padding:25px 21px;margin:14px 0;
+ border:1px solid #ffffff20;border-radius:24px;
+ background:var(--panel);backdrop-filter:blur(14px);
+}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0}
 .time{padding:15px 4px;border-radius:15px;background:#ffffff0d;border:1px solid #ffffff17}
-.time b{display:block;font-size:27px;color:var(--gold);font-variant-numeric:tabular-nums}
-.time span{font-size:10px;color:#c7b7d7;text-transform:uppercase;letter-spacing:1px}
-.wish{font-size:18px;color:#ffe6f1}
-.sparkle{font-size:28px}
-.message{font-size:20px;font-weight:650;line-height:1.5;color:#ffe4f0}
+.time b{display:block;font-size:27px;color:var(--gold)}
+.time span{font-size:10px;color:#c7b7d7}
+.message{font-size:19px;font-weight:650;color:#ffe4f0}
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.footer{color:#8f7da2;font-size:11px;text-align:center;margin-top:30px}
 .amount.selected{outline:2px solid var(--gold);outline-offset:3px}
 .music-control{position:fixed;top:12px;right:12px;z-index:10;padding:10px 15px}
+.footer{color:#8f7da2;font-size:11px;margin-top:30px}
+.payment-input{
+ width:100%;padding:15px;border-radius:12px;
+ border:1px solid #ffffff40;background:#ffffff12;
+ color:white;font-size:18px;text-align:center;
+ outline:none;margin-top:8px;
+}
+.payment-input::placeholder{color:#bba9ca}
+.app-select{
+ width:100%;padding:14px;border-radius:12px;
+ background:#2d1943;color:white;border:1px solid #ffffff40;
+ font-size:15px;margin-top:10px;
+}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@media(max-width:360px){.countdown{gap:5px}.time b{font-size:23px}.card{padding:20px 15px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:360px){.countdown{gap:5px}.time b{font-size:23px}}
 </style>
 </head>
+
 <body>
-<button class="btn music-control" id="musicBtn" type="button" onclick="toggleMusic()">🎵 Play Music</button>
+
+<button class="btn music-control" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+
 <main class="wrap">
+
 <section class="screen active" id="welcome">
-  <div class="hero-icon">🎆</div><div class="eyebrow">A little celebration is waiting</div>
-  <h1>Hey there!<br>2027 is here ✨</h1>
-  <p class="sub">A new year, new dreams, new memories… and a little surprise made just for you.</p>
-  <button class="btn" onclick="enterSite()">Tap to enter ✨</button>
-  <div class="tiny">Turn up the happiness. Let’s begin!</div>
+ <div class="hero-icon">🎆</div>
+ <div class="eyebrow">A little celebration is waiting</div>
+ <h1>Hey there!<br>2027 is here ✨</h1>
+ <p class="sub">A new year, new dreams, new memories… and a little surprise made just for you.</p>
+ <button class="btn" onclick="enterSite()">Tap to enter ✨</button>
+ <div class="tiny">Turn up the happiness. Let's begin!</div>
 </section>
 
 <section class="screen" id="home">
-  <div class="eyebrow">नए साल का शुभारंभ</div><div class="hero-icon">🥳</div>
-  <h1>नववर्ष 2027 की<br>हार्दिक शुभकामनाएँ!</h1>
-  <p class="sub">चंदन राज की तरफ़ से आपको और आपके पूरे परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ। यह नया साल आपके जीवन में सुख, शांति, समृद्धि, अच्छी सेहत और ढेर सारी खुशियाँ लेकर आए। 🎉🙏</p>
-  <div class="card">
-    <div class="eyebrow">Countdown to 1 January 2027</div>
-    <div class="countdown">
-      <div class="time"><b id="days">00</b><span>Days</span></div>
-      <div class="time"><b id="hours">00</b><span>Hours</span></div>
-      <div class="time"><b id="mins">00</b><span>Minutes</span></div>
-      <div class="time"><b id="secs">00</b><span>Seconds</span></div>
-    </div>
-    <div class="tiny" id="count-label">Every second brings a new beginning ✨</div>
+ <div class="eyebrow">नए साल का शुभारंभ</div>
+ <div class="hero-icon">🥳</div>
+ <h1>नववर्ष 2027 की<br>हार्दिक शुभकामनाएँ!</h1>
+ <p class="sub">चंदन राज की तरफ़ से आपको और आपके पूरे परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ। यह नया साल आपके जीवन में सुख, शांति, समृद्धि, अच्छी सेहत और ढेर सारी खुशियाँ लेकर आए। 🎉🙏</p>
+
+ <div class="card">
+  <div class="eyebrow">Countdown to 1 January 2027</div>
+  <div class="countdown">
+   <div class="time"><b id="days">00</b><span>Days</span></div>
+   <div class="time"><b id="hours">00</b><span>Hours</span></div>
+   <div class="time"><b id="mins">00</b><span>Minutes</span></div>
+   <div class="time"><b id="secs">00</b><span>Seconds</span></div>
   </div>
-  <div class="actions">
-    <button class="btn alt" onclick="show('surprise')">Open your New Year surprise 🎁</button>
-    <button class="btn" onclick="show('gift')">New Year gift for party 💝</button>
-  </div>
+  <div class="tiny" id="count-label">Every second brings a new beginning ✨</div>
+ </div>
+
+ <div class="actions">
+  <button class="btn alt" onclick="show('surprise')">Open your New Year surprise 🎁</button>
+  <button class="btn" onclick="show('gift')">New Year gift for party 💝</button>
+ </div>
 </section>
 
 <section class="screen" id="surprise">
-  <div class="eyebrow">A little note for the new year</div><div class="hero-icon">💌</div><h2>Dear friend,</h2>
-  <div class="card"><p class="message">May your 2027 be filled with happy moments, kind people, exciting adventures and dreams that come true. Keep shining!</p></div>
-  <div class="sparkle">🌟 💖 🌟</div><p class="sub">Here’s to fresh beginnings and beautiful memories.</p>
-  <button class="btn" onclick="show('final')">One last thing… ➜</button>
+ <div class="eyebrow">A little note for the new year</div>
+ <div class="hero-icon">💌</div>
+ <h2>Dear friend,</h2>
+ <div class="card">
+  <p class="message">May your 2027 be filled with happy moments, kind people, exciting adventures and dreams that come true. Keep shining!</p>
+ </div>
+ <div>🌟 💖 🌟</div>
+ <p class="sub">Here's to fresh beginnings and beautiful memories.</p>
+ <button class="btn" onclick="show('final')">One last thing… ➜</button>
 </section>
 
 <section class="screen" id="gift">
-  <div class="eyebrow">A little gift, a big celebration</div><div class="hero-icon">🎁</div>
-  <h2>नए साल की पार्टी के लिए गिफ्ट</h2>
-  <div class="card">
-    <p class="message">अगर आप चाहें, तो नए साल की पार्टी के लिए अपनी खुशी से कुछ योगदान दे सकते हैं। आपका छोटा-सा सहयोग भी पार्टी को यादगार बनाने में मदद करेगा। 🥳</p>
-    <p>अपनी सुविधा के अनुसार एक राशि चुनें:</p>
-    <div class="actions" id="amounts">
-      <button class="btn amount" data-amount="21" onclick="chooseAmount(21)">₹21</button>
-      <button class="btn amount" data-amount="51" onclick="chooseAmount(51)">₹51</button>
-      <button class="btn amount" data-amount="101" onclick="chooseAmount(101)">₹101</button>
-      <button class="btn amount" data-amount="151" onclick="chooseAmount(151)">₹151</button>
-    </div>
-    <p class="message" id="selected-amount" aria-live="polite">अपनी पसंद की राशि चुनें 🎁</p>
-    <button class="btn alt" id="payBtn" onclick="payNow()">💳 Pay Now with UPI</button>
-    <p class="tiny">Google Pay • PhonePe • Paytm • BHIM (आपके डिवाइस पर उपलब्ध ऐप के अनुसार)</p>
-    <div style="border-top:1px solid #ffffff22;margin-top:18px;padding-top:14px">
-      <p><b>Party Organiser: CHANDAN RAJ</b></p>
-      <p>UPI ID: <b>cryptoking97@axl</b></p>
-      <p class="tiny">योगदान पूरी तरह स्वैच्छिक है। भुगतान करने से पहले आयोजक और UPI ID की पुष्टि कर लें। भुगतान की पुष्टि इस वेबसाइट द्वारा नहीं होती।</p>
-    </div>
+ <div class="eyebrow">A little gift, a big celebration</div>
+ <div class="hero-icon">🎁</div>
+ <h2>नए साल की पार्टी के लिए गिफ्ट</h2>
+
+ <div class="card">
+  <p class="message">अगर आप चाहें, तो नए साल की पार्टी के लिए अपनी खुशी से कुछ योगदान दे सकते हैं। आपका छोटा-सा सहयोग भी पार्टी को यादगार बनाने में मदद करेगा। 🥳</p>
+
+  <p>अपनी सुविधा के अनुसार राशि चुनें:</p>
+
+  <div class="actions" id="amounts">
+   <button class="btn amount" data-amount="21" onclick="chooseAmount(21)">₹21</button>
+   <button class="btn amount" data-amount="51" onclick="chooseAmount(51)">₹51</button>
+   <button class="btn amount" data-amount="101" onclick="chooseAmount(101)">₹101</button>
+   <button class="btn amount" data-amount="151" onclick="chooseAmount(151)">₹151</button>
   </div>
-  <div class="actions">
-    <button class="btn" onclick="show('home')">वापस जाएँ</button>
-    <button class="btn alt" onclick="show('final')">चलो पार्टी करें 🎉</button>
+
+  <p><b>या अपनी मर्जी से राशि लिखें</b></p>
+  <input
+   class="payment-input"
+   id="customAmount"
+   type="number"
+   min="1"
+   max="100000"
+   step="1"
+   placeholder="अपनी राशि ₹ लिखें"
+   oninput="customAmountChanged()"
+  >
+
+  <p class="message" id="selected-amount">अपनी पसंद की राशि चुनें 🎁</p>
+
+  <div style="border-top:1px solid #ffffff30;margin-top:20px;padding-top:15px">
+   <p><b>अपना Payment App चुनें</b></p>
+
+   <select class="app-select" id="paymentApp">
+    <option value="any">📱 सभी उपलब्ध UPI Apps</option>
+    <option value="gpay">Google Pay</option>
+    <option value="phonepe">PhonePe</option>
+    <option value="paytm">Paytm</option>
+    <option value="bhim">BHIM</option>
+   </select>
+
+   <p><b>UPI ID:</b><br>cryptoking97@axl</p>
+
+   <button class="btn alt" id="payBtn" style="width:100%;margin-top:15px" onclick="payNow()">
+    💳 Pay Now
+   </button>
+
+   <p class="tiny">
+    Payment app आपके फोन में उपलब्ध होना चाहिए।
+    Payment पूरा होने की पुष्टि संबंधित UPI ऐप में करें।
+   </p>
   </div>
+
+  <p class="tiny">योगदान पूरी तरह स्वैच्छिक है। भुगतान करने से पहले आयोजक और UPI ID की पुष्टि करें। यह वेबसाइट भुगतान की पुष्टि नहीं करती।</p>
+
+  <p><b>Party Organiser: CHANDAN RAJ</b></p>
+ </div>
+
+ <div class="actions">
+  <button class="btn" onclick="show('home')">वापस जाएँ</button>
+  <button class="btn alt" onclick="show('final')">चलो पार्टी करें 🎉</button>
+ </div>
 </section>
 
 <section class="screen" id="final">
-  <div class="hero-icon">🎊</div><div class="eyebrow">Cheers to 2027</div>
-  <h1>Make it<br>magical!</h1>
-  <p class="sub wish">Wishing you 365 days of happiness, success and laughter. Happy New Year! 🥂</p>
-  <button class="btn" onclick="celebrate()">Celebrate again 🎉</button>
-  <div class="tiny">Made with love & good wishes • 2027</div>
+ <div class="hero-icon">🎊</div>
+ <div class="eyebrow">Cheers to 2027</div>
+ <h1>Make it<br>magical!</h1>
+ <p class="sub">Wishing you 365 days of happiness, success and laughter. Happy New Year! 🎉</p>
+ <button class="btn" onclick="celebrate()">Celebrate again 🎉</button>
+ <div class="tiny">Made with love & good wishes • 2027</div>
 </section>
+
 <div class="footer">✨ A fresh year. A fresh chapter. ✨</div>
 </main>
+
 <canvas id="confetti"></canvas>
 <audio id="bgMusic" src="Song.mp3" preload="auto" loop></audio>
+
 <script>
 const target = new Date('2027-01-01T00:00:00+05:30').getTime();
+
 function tick(){
-  const d = target - Date.now();
-  if(d <= 0){
-    ['days','hours','mins','secs'].forEach(x=>document.getElementById(x).textContent='00');
-    document.getElementById('count-label').textContent='It’s time! Happy New Year 2027 🎉';
-    return;
-  }
-  const vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];
-  ['days','hours','mins','secs'].forEach((x,i)=>document.getElementById(x).textContent=String(vals[i]).padStart(2,'0'));
+ const d=target-Date.now();
+ if(d<=0){
+  ['days','hours','mins','secs'].forEach(x=>document.getElementById(x).textContent='00');
+  document.getElementById('count-label').textContent='Happy New Year 2027 🎉';
+  return;
+ }
+ const vals=[
+  Math.floor(d/86400000),
+  Math.floor(d/3600000)%24,
+  Math.floor(d/60000)%60,
+  Math.floor(d/1000)%60
+ ];
+ ['days','hours','mins','secs'].forEach((x,i)=>{
+  document.getElementById(x).textContent=String(vals[i]).padStart(2,'0');
+ });
 }
-tick(); setInterval(tick,1000);
+tick();
+setInterval(tick,1000);
 
 function show(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(id==='home'||id==='final') burst();
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='home'||id==='final')burst();
 }
 
 let selectedAmount=0;
+
 function chooseAmount(amount){
-  selectedAmount=amount;
-  document.getElementById('selected-amount').textContent='आपने ₹'+amount+' का योगदान चुना है। भुगतान से पहले UPI ID की पुष्टि करें।';
-  document.querySelectorAll('.amount').forEach(b=>b.classList.toggle('selected',Number(b.dataset.amount)===amount));
-}
-function payNow(){
-  if(!selectedAmount){alert('कृपया पहले राशि चुनें!');return;}
-  const params=new URLSearchParams({
-    pa:'cryptoking97@axl',pn:'CHANDAN RAJ',am:String(selectedAmount),
-    cu:'INR',tn:'New Year 2027 Party Contribution'
-  });
-  window.location.href='upi://pay?'+params.toString();
+ selectedAmount=amount;
+ document.getElementById('customAmount').value='';
+ document.getElementById('selected-amount').textContent=
+ 'आपने ₹'+amount+' का योगदान चुना है।';
+ document.querySelectorAll('.amount').forEach(b=>{
+  b.classList.toggle('selected',Number(b.dataset.amount)===amount);
+ });
 }
 
-// User-provided MP3 starts after the visitor taps the welcome button.
+function customAmountChanged(){
+ const input=document.getElementById('customAmount');
+ const amount=Number(input.value);
+ selectedAmount=0;
+
+ document.querySelectorAll('.amount').forEach(b=>b.classList.remove('selected'));
+
+ if(Number.isInteger(amount)&&amount>=1&&amount<=100000){
+  selectedAmount=amount;
+  document.getElementById('selected-amount').textContent=
+   'आपने ₹'+amount+' का योगदान चुना है।';
+ }else{
+  document.getElementById('selected-amount').textContent=
+   'कृपया ₹1 से ₹1,00,000 तक की राशि लिखें।';
+ }
+}
+
+function payNow(){
+ const amount=selectedAmount;
+ if(!Number.isInteger(amount)||amount<1||amount>100000){
+  alert('कृपया पहले सही राशि चुनें या लिखें।');
+  return;
+ }
+
+ const app=document.getElementById('paymentApp').value;
+
+ const params=new URLSearchParams({
+  pa:'cryptoking97@axl',
+  pn:'CHANDAN RAJ',
+  am:String(amount),
+  cu:'INR',
+  tn:'New Year 2027 Party Contribution'
+ });
+
+ const upiUrl='upi://pay?'+params.toString();
+
+ // Generic UPI Intent: Android may show available apps.
+ // An explicitly selected app is a preference, not a guaranteed launch.
+ // Browser and phone support varies.
+ if(app!=='any'){
+  const packages={
+   gpay:'com.google.android.apps.nbu.paisa.user',
+   phonepe:'com.phonepe.app',
+   paytm:'net.one97.paytm',
+   bhim:'in.org.npci.upiapp'
+  };
+  const pkg=packages[app];
+  const intentUrl='intent://pay?'+params.toString()+
+   '#Intent;scheme=upi;package='+pkg+';end';
+
+  if(confirm('चुना हुआ ऐप खोलने की कोशिश करें? ऐप उपलब्ध न होने पर वापस आकर सभी UPI Apps चुनें।')){
+   window.location.href=intentUrl;
+   return;
+  }
+ }
+
+ window.location.href=upiUrl;
+}
+
+// Music
 const bgMusic=document.getElementById('bgMusic');
 let musicPlaying=false;
+
 function updateMusicButton(){
-  document.getElementById('musicBtn').textContent=musicPlaying?'⏸ Pause Music':'🎵 Play Music';
+ document.getElementById('musicBtn').textContent=
+  musicPlaying?'⏸ Pause Music':'🎵 Play Music';
 }
 async function startMusic(){
-  try{
-    await bgMusic.play();
-    musicPlaying=true;
-    updateMusicButton();
-  }catch(e){
-    musicPlaying=false;
-    updateMusicButton();
-  }
+ try{
+  await bgMusic.play();
+  musicPlaying=true;
+ }catch(e){
+  musicPlaying=false;
+ }
+ updateMusicButton();
 }
 function enterSite(){
-  startMusic();
-  show('home');
+ startMusic();
+ show('home');
 }
 function toggleMusic(){
-  if(musicPlaying){
-    bgMusic.pause();
-    musicPlaying=false;
-    updateMusicButton();
-  }else{
-    startMusic();
-  }
+ if(musicPlaying){
+  bgMusic.pause();
+  musicPlaying=false;
+  updateMusicButton();
+ }else{
+  startMusic();
+ }
 }
 
-const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');
+// Confetti
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
 let bits=[];
+
 function resize(){
-  const ratio=window.devicePixelRatio||1;
-  canvas.width=innerWidth*ratio; canvas.height=innerHeight*ratio;
-  ctx.setTransform(ratio,0,0,ratio,0,0);
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=innerWidth*ratio;
+ canvas.height=innerHeight*ratio;
+ ctx.setTransform(ratio,0,0,ratio,0,0);
 }
-resize(); addEventListener('resize',resize);
+resize();
+addEventListener('resize',resize);
+
 function burst(){
-  for(let i=0;i<110;i++)bits.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*9,vy:Math.random()*-8-2,g:.16,s:3+Math.random()*4,life:100,h:Math.random()*360});
+ for(let i=0;i<110;i++){
+  bits.push({
+   x:innerWidth/2,y:innerHeight*.35,
+   vx:(Math.random()-.5)*9,
+   vy:Math.random()*-8-2,
+   g:.16,s:3+Math.random()*4,
+   life:100,h:Math.random()*360
+  });
+ }
 }
 function draw(){
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-  bits=bits.filter(b=>b.life-->0);
-  for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;ctx.fillStyle=`hsl(${b.h},95%,68%)`;ctx.fillRect(b.x,b.y,b.s,b.s*1.7);}
-  requestAnimationFrame(draw);
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ bits=bits.filter(b=>b.life-->0);
+ for(const b of bits){
+  b.x+=b.vx;
+  b.y+=b.vy;
+  b.vy+=b.g;
+  ctx.fillStyle=`hsl(${b.h},95%,68%)`;
+  ctx.fillRect(b.x,b.y,b.s,b.s*1.7);
+ }
+ requestAnimationFrame(draw);
 }
 draw();
-function celebrate(){burst();show('welcome');}
+
+function celebrate(){
+ burst();
+ show('welcome');
+}
 </script>
 </body>
 </html>
